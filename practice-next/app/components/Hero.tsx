@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Hero() {
   return (
     <section className="hero">
@@ -9,7 +11,7 @@ export default function Hero() {
         3分でAIがあなたの理想の間取りを作成。<br />
         複数のハウスメーカーに一括見積もり依頼ができます。
       </p>
-      <a href="#" className="hero-btn">間取りAI作成＆費用を確認する →</a>
+      <Link href="/madori" className="hero-btn">間取りAI作成＆費用を確認する →</Link>
       <p className="hero-sub">完全無料・営業電話なし・個人情報は保護されます</p>
     </section>
   );

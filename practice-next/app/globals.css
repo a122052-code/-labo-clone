@@ -368,6 +368,202 @@ nav a:hover { color: #2e7d32; }
   to   { opacity: 1; transform: translateY(0); }
 }
 
+/* ===== MADORI PAGE ===== */
+.madori-header { background: #fff; border-bottom: 1px solid #e0e0e0; padding: 0 24px; }
+.madori-header .header-inner { justify-content: space-between; }
+.madori-header-step { font-size: 0.85rem; color: #888; font-weight: 600; }
+
+.madori-main {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 48px 16px 80px;
+}
+
+.madori-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 32px rgba(46,125,50,0.1);
+  padding: 40px 36px;
+  width: 100%;
+  max-width: 560px;
+}
+
+.madori-title {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #1b5e20;
+  margin-bottom: 6px;
+}
+
+.madori-subtitle {
+  font-size: 0.88rem;
+  color: #777;
+  margin-bottom: 32px;
+}
+
+.madori-field { margin-bottom: 28px; }
+
+.madori-label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.madori-btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.madori-choice {
+  padding: 8px 18px;
+  border: 2px solid #c8e6c9;
+  border-radius: 8px;
+  background: #fff;
+  color: #555;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.madori-choice:hover { border-color: #2e7d32; color: #2e7d32; }
+.madori-choice.active { background: #2e7d32; border-color: #2e7d32; color: #fff; }
+
+.madori-select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid #c8e6c9;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #333;
+  appearance: none;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0l6 8 6-8z' fill='%232e7d32'/%3E%3C/svg%3E") no-repeat right 14px center;
+}
+
+.madori-range {
+  width: 100%;
+  accent-color: #2e7d32;
+  margin: 8px 0 4px;
+}
+
+.madori-range-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: #999;
+}
+
+.madori-tag-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.madori-tag {
+  padding: 6px 14px;
+  border: 1px solid #c8e6c9;
+  border-radius: 999px;
+  background: #fff;
+  color: #555;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.madori-tag:hover { border-color: #2e7d32; color: #2e7d32; }
+.madori-tag.active { background: #e8f5e9; border-color: #2e7d32; color: #2e7d32; font-weight: 700; }
+
+.madori-nav { display: flex; gap: 12px; align-items: center; margin-top: 8px; }
+
+.madori-back {
+  padding: 14px 20px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  background: #fff;
+  color: #888;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.madori-back:hover { border-color: #aaa; color: #555; }
+
+.madori-next {
+  flex: 1;
+  padding: 14px 24px;
+  background: #2e7d32;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.madori-next:hover:not(:disabled) { background: #1b5e20; transform: translateY(-1px); }
+.madori-next:disabled { background: #a5d6a7; cursor: not-allowed; }
+
+/* Result */
+.madori-result { text-align: center; }
+.madori-result-icon {
+  width: 56px; height: 56px;
+  background: #2e7d32;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+}
+
+.madori-result .madori-title { margin-bottom: 4px; }
+
+.madori-summary {
+  background: #f9fbe7;
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin: 24px 0;
+  text-align: left;
+}
+
+.madori-summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  padding: 6px 0;
+  border-bottom: 1px solid #e8f5e9;
+  color: #555;
+}
+
+.madori-summary-row:last-child { border-bottom: none; }
+.madori-summary-row strong { color: #1b5e20; }
+
+.madori-cost-box {
+  background: linear-gradient(135deg, #2e7d32, #388e3c);
+  border-radius: 10px;
+  padding: 20px;
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+.madori-cost-label { font-size: 0.85rem; opacity: 0.85; margin-bottom: 4px; }
+.madori-cost-value { font-size: 1.4rem; font-weight: 900; margin-bottom: 4px; }
+.madori-cost-note { font-size: 0.75rem; opacity: 0.7; }
+
+.madori-restart {
+  display: block;
+  text-align: center;
+  margin-top: 16px;
+  color: #888;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.madori-restart:hover { color: #2e7d32; }
+
+@media (max-width: 600px) {
+  .madori-card { padding: 28px 20px; }
+}
+
 /* ===== FOOTER ===== */
 footer {
   background: #1b5e20;
