@@ -233,6 +233,8 @@ nav a:hover { color: #2e7d32; }
 .value-card .icon {
   font-size: 2rem;
   margin-bottom: 14px;
+  display: flex;
+  justify-content: center;
 }
 
 .value-card h3 {
@@ -240,6 +242,7 @@ nav a:hover { color: #2e7d32; }
   font-weight: 800;
   color: #1b5e20;
   margin-bottom: 8px;
+  text-align: center;
 }
 
 .value-card p {

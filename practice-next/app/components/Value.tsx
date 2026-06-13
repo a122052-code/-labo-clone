@@ -1,18 +1,20 @@
+import Image from "next/image";
+
 const cards = [
   {
-    icon: "🤖",
+    icon: "/ai.png",
     title: "AIが瞬時に間取り作成",
-    text: "家族構成・ライフスタイル・予算を入力するだけで、AIが最適な間取りプランを自動生成します。",
+    text: <p>家族構成・ライフスタイル・予算の3項目入力するだけで、AIが最適な間取りプランを自動生成します。</p>,
   },
   {
-    icon: "📊",
+    icon: "/compare.png",
     title: "複数社を一括比較",
-    text: "提携している複数のハウスメーカーに同時に見積もり依頼。手間なく比較できます。",
+    text: <p>提携している複数のハウスメーカーに<br/>同時に見積もり依頼。手間なく比較できます。</p>,
   },
   {
-    icon: "🔒",
+    icon: "/lock.png",
     title: "個人情報を守ります",
-    text: "不必要な営業電話は一切ありません。情報は厳重に管理し、ご要望のない接触はしません。",
+    text: <p>不必要な営業電話は一切ありません。情報は厳重に管理し、ご要望のない接触はしません。</p>,
   },
 ];
 
@@ -28,9 +30,11 @@ export default function Value() {
       <div className="value-cards">
         {cards.map((card) => (
           <div className="value-card" key={card.title}>
-            <div className="icon">{card.icon}</div>
+            <div className="icon">
+              <Image src={card.icon} alt={card.title} width={120} height={120} />
+            </div>
             <h3>{card.title}</h3>
-            <p>{card.text}</p>
+            {card.text}
           </div>
         ))}
       </div>

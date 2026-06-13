@@ -1,10 +1,10 @@
 "use client";
 
+import React, { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 
 const STORAGE_KEY = "madori-form";
-const STEP_KEY = "madori-step";
 
 const defaultForm = {
   buildingType: "",
@@ -28,17 +28,25 @@ const PREF_OPTIONS = [
 ];
 const KODAWARI = ["吹き抜け", "ウォークインクローゼット", "書斎", "広いLDK", "和室", "パントリー", "土間収納", "ビルトインガレージ"];
 
-export default function MadoriPage() {
-  const [step, setStep] = useState(1);
-  const [form, setForm] = useState({
-    buildingType: "",
-    roomType: "",
-    prefecture: "",
-    adults: "2",
-    children: "0",
-    budget: "3000",
-    kodawari: [] as string[],
-  });
+function MadoriForm() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const step = parseInt(searchParams.get("step") || "1");
+
+  const [form, setForm] = useState(defaultForm);
+
+  // マウント時にsessionStorageから復元
+  useEffect(() => {
+    const saved = sessionStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try { setForm(JSON.parse(saved)); } catch {}
+    }
+  }, []);
+
+  // フォームが変わるたびにsessionStorageに保存
+  useEffect(() => {
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(form));
+  }, [form]);
 
   const set = (key: string, value: string) => setForm((f) => ({ ...f, [key]: value }));
 
@@ -50,6 +58,9 @@ export default function MadoriPage() {
         : [...f.kodawari, item],
     }));
   };
+
+  // URLを変えてhistoryに積む → ブラウザの戻るボタンが使えるようになる
+  const goTo = (n: number) => router.push(`/madori?step=${n}`);
 
   const canNext1 = form.buildingType && form.roomType && form.prefecture;
   const canNext2 = form.adults;
@@ -79,9 +90,7 @@ export default function MadoriPage() {
                       key={v}
                       className={`madori-choice${form.buildingType === v ? " active" : ""}`}
                       onClick={() => set("buildingType", v)}
-                    >
-                      {v}
-                    </button>
+                    >{v}</button>
                   ))}
                 </div>
               </div>
@@ -94,9 +103,7 @@ export default function MadoriPage() {
                       key={v}
                       className={`madori-choice${form.roomType === v ? " active" : ""}`}
                       onClick={() => set("roomType", v)}
-                    >
-                      {v}
-                    </button>
+                    >{v}</button>
                   ))}
                 </div>
               </div>
@@ -118,7 +125,7 @@ export default function MadoriPage() {
               <button
                 className="madori-next"
                 disabled={!canNext1}
-                onClick={() => setStep(2)}
+                onClick={() => goTo(2)}
               >
                 次へ →
               </button>
@@ -138,9 +145,7 @@ export default function MadoriPage() {
                       key={v}
                       className={`madori-choice${form.adults === v ? " active" : ""}`}
                       onClick={() => set("adults", v)}
-                    >
-                      {v}人
-                    </button>
+                    >{v}人</button>
                   ))}
                 </div>
               </div>
@@ -153,9 +158,7 @@ export default function MadoriPage() {
                       key={v}
                       className={`madori-choice${form.children === v ? " active" : ""}`}
                       onClick={() => set("children", v)}
-                    >
-                      {v === "0" ? "なし" : `${v}人`}
-                    </button>
+                    >{v === "0" ? "なし" : `${v}人`}</button>
                   ))}
                 </div>
               </div>
@@ -187,19 +190,17 @@ export default function MadoriPage() {
                       key={v}
                       className={`madori-tag${form.kodawari.includes(v) ? " active" : ""}`}
                       onClick={() => toggleKodawari(v)}
-                    >
-                      {v}
-                    </button>
+                    >{v}</button>
                   ))}
                 </div>
               </div>
 
               <div className="madori-nav">
-                <button className="madori-back" onClick={() => setStep(1)}>← 戻る</button>
+                <button className="madori-back" onClick={() => router.back()}>← 戻る</button>
                 <button
                   className="madori-next"
                   disabled={!canNext2}
-                  onClick={() => setStep(3)}
+                  onClick={() => goTo(3)}
                 >
                   AIで生成する →
                 </button>
@@ -224,7 +225,8 @@ export default function MadoriPage() {
                   <span>建築予定地</span><strong>{form.prefecture}</strong>
                 </div>
                 <div className="madori-summary-row">
-                  <span>家族構成</span><strong>大人{form.adults}人・子ども{form.children === "0" ? "なし" : `${form.children}人`}</strong>
+                  <span>家族構成</span>
+                  <strong>大人{form.adults}人・子ども{form.children === "0" ? "なし" : `${form.children}人`}</strong>
                 </div>
                 <div className="madori-summary-row">
                   <span>総予算</span><strong>{parseInt(form.budget).toLocaleString()}万円</strong>
@@ -256,5 +258,13 @@ export default function MadoriPage() {
         </div>
       </main>
     </>
+  );
+}
+
+export default function MadoriPage() {
+  return (
+    <Suspense>
+      <MadoriForm />
+    </Suspense>
   );
 }
