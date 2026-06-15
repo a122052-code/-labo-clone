@@ -16,6 +16,12 @@ const defaultForm = {
   kodawari: [] as string[],
 };
 
+const defaultErrors = {
+  buildingType: "",
+  roomType: "",
+  prefecture: "",
+};
+
 const ROOM_OPTIONS = ["1LDK", "2LDK", "3LDK", "4LDK", "5LDK以上"];
 const PREF_OPTIONS = [
   "北海道", "青森", "岩手", "宮城", "秋田", "山形", "福島",
@@ -34,8 +40,8 @@ function MadoriForm() {
   const step = parseInt(searchParams.get("step") || "1");
 
   const [form, setForm] = useState(defaultForm);
+  const [errors, setErrors] = useState(defaultErrors);
 
-  // マウント時にsessionStorageから復元
   useEffect(() => {
     const saved = sessionStorage.getItem(STORAGE_KEY);
     if (saved) {
@@ -43,12 +49,20 @@ function MadoriForm() {
     }
   }, []);
 
-  // フォームが変わるたびにsessionStorageに保存
   useEffect(() => {
     sessionStorage.setItem(STORAGE_KEY, JSON.stringify(form));
   }, [form]);
 
-  const set = (key: string, value: string) => setForm((f) => ({ ...f, [key]: value }));
+  // stepが変わったらエラーをリセット
+  useEffect(() => {
+    setErrors(defaultErrors);
+  }, [step]);
+
+  const set = (key: string, value: string) => {
+    setForm((f) => ({ ...f, [key]: value }));
+    // 入力したらそのフィールドのエラーを消す
+    setErrors((e) => ({ ...e, [key]: "" }));
+  };
 
   const toggleKodawari = (item: string) => {
     setForm((f) => ({
@@ -59,11 +73,20 @@ function MadoriForm() {
     }));
   };
 
-  // URLを変えてhistoryに積む → ブラウザの戻るボタンが使えるようになる
   const goTo = (n: number) => router.push(`/madori?step=${n}`);
 
-  const canNext1 = form.buildingType && form.roomType && form.prefecture;
-  const canNext2 = form.adults;
+  // STEP1のバリデーション
+  const handleNext1 = () => {
+    const newErrors = {
+      buildingType: form.buildingType ? "" : "建物の種類を選択してください",
+      roomType: form.roomType ? "" : "希望の間取りを選択してください",
+      prefecture: form.prefecture ? "" : "都道府県を選択してください",
+    };
+    setErrors(newErrors);
+
+    const hasError = Object.values(newErrors).some((e) => e !== "");
+    if (!hasError) goTo(2);
+  };
 
   return (
     <>
@@ -83,7 +106,7 @@ function MadoriForm() {
               <p className="madori-subtitle">AIが最適なプランを提案します</p>
 
               <div className="madori-field">
-                <label className="madori-label">建物の種類</label>
+                <label className="madori-label">建物の種類 <span className="madori-required">必須</span></label>
                 <div className="madori-btn-group">
                   {["一戸建て", "マンション・アパート"].map((v) => (
                     <button
@@ -93,10 +116,11 @@ function MadoriForm() {
                     >{v}</button>
                   ))}
                 </div>
+                {errors.buildingType && <p className="madori-error">{errors.buildingType}</p>}
               </div>
 
               <div className="madori-field">
-                <label className="madori-label">希望の間取り</label>
+                <label className="madori-label">希望の間取り <span className="madori-required">必須</span></label>
                 <div className="madori-btn-group">
                   {ROOM_OPTIONS.map((v) => (
                     <button
@@ -106,12 +130,13 @@ function MadoriForm() {
                     >{v}</button>
                   ))}
                 </div>
+                {errors.roomType && <p className="madori-error">{errors.roomType}</p>}
               </div>
 
               <div className="madori-field">
-                <label className="madori-label">建築予定地の都道府県</label>
+                <label className="madori-label">建築予定地の都道府県 <span className="madori-required">必須</span></label>
                 <select
-                  className="madori-select"
+                  className={`madori-select${errors.prefecture ? " error" : ""}`}
                   value={form.prefecture}
                   onChange={(e) => set("prefecture", e.target.value)}
                 >
@@ -120,13 +145,10 @@ function MadoriForm() {
                     <option key={p} value={p}>{p}</option>
                   ))}
                 </select>
+                {errors.prefecture && <p className="madori-error">{errors.prefecture}</p>}
               </div>
 
-              <button
-                className="madori-next"
-                disabled={!canNext1}
-                onClick={() => goTo(2)}
-              >
+              <button className="madori-next" onClick={handleNext1}>
                 次へ →
               </button>
             </>
@@ -197,11 +219,7 @@ function MadoriForm() {
 
               <div className="madori-nav">
                 <button className="madori-back" onClick={() => router.back()}>← 戻る</button>
-                <button
-                  className="madori-next"
-                  disabled={!canNext2}
-                  onClick={() => goTo(3)}
-                >
+                <button className="madori-next" onClick={() => goTo(3)}>
                   AIで生成する →
                 </button>
               </div>
